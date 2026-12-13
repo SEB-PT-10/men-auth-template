@@ -3,11 +3,15 @@ const bcrypt = require('bcrypt')
 const User = require('../models/user')
 
 let home = (req, res) => {
-    res.render('home.ejs')
+    res.render('home.ejs', {
+        title: 'Home'
+    })
 }
 
 const showSignUpForm = (req, res) => {
-    res.render('auth/sign-up.ejs')
+    res.render('auth/sign-up.ejs', {
+        title: 'Sign Up'
+    })
 }
 
 const signUp = async (req, res) => {
@@ -29,9 +33,16 @@ const signUp = async (req, res) => {
     res.send('Form submitted!')
 }
 
+const showSignInForm = (req, res) => {
+    res.render('auth/sign-in.ejs', {
+        title: 'Sign In'
+    })
+}
+
 
 module.exports = {
     home,
     showSignUpForm,
     signUp,
+    showSignInForm,
 }

@@ -28,6 +28,7 @@ app.use(morgan('dev'))
 app.get('/', authCtrl.home)
 app.get('/auth/signup', authCtrl.showSignUpForm)
 app.post('/auth/signup', authCtrl.signUp)
+app.get('/auth/signin', authCtrl.showSignInForm)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
