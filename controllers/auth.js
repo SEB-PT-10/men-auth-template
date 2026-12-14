@@ -62,6 +62,16 @@ const signOut = (req, res) => {
 }
 
 
+const showDashboard = (req, res) => {
+    if (!req.session.user){
+        return res.redirect('/auth/signin')
+    }
+
+    res.render('dashboard.ejs', {
+        user: req.session.user
+    })
+}
+
 module.exports = {
     home,
     showSignUpForm,
@@ -69,4 +79,5 @@ module.exports = {
     showSignInForm,
     signIn,
     signOut,
+    showDashboard
 }

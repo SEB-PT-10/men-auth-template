@@ -40,6 +40,7 @@ app.post('/auth/signup', authCtrl.signUp)
 app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
+app.get('/dashboard', authCtrl.showDashboard)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
