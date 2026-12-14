@@ -7,6 +7,7 @@ const app = express()
 const mongoose = require("mongoose")
 const methodOverride = require("method-override")
 const morgan = require("morgan")
+const session = require('express-session')
 
 const authCtrl = require('./controllers/auth')
 
@@ -23,12 +24,22 @@ app.use(express.urlencoded({ extended: false }))
 app.use(methodOverride("_method"))
 app.use(express.static('public'))
 app.use(morgan('dev'))
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 1000 * 60 * 60 * 24 * 7
+  }
+}))
 
 // ---------------- ROUTES ------------------- //
 app.get('/', authCtrl.home)
 app.get('/auth/signup', authCtrl.showSignUpForm)
 app.post('/auth/signup', authCtrl.signUp)
 app.get('/auth/signin', authCtrl.showSignInForm)
+app.post('/auth/signin', authCtrl.signIn)
+app.delete('/auth/signout', authCtrl.signOut)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

@@ -4,14 +4,12 @@ const User = require('../models/user')
 
 let home = (req, res) => {
     res.render('home.ejs', {
-        title: 'Home'
+        user: req.session.user,
     })
 }
 
 const showSignUpForm = (req, res) => {
-    res.render('auth/sign-up.ejs', {
-        title: 'Sign Up'
-    })
+    res.render('auth/sign-up.ejs')
 }
 
 const signUp = async (req, res) => {
@@ -34,9 +32,33 @@ const signUp = async (req, res) => {
 }
 
 const showSignInForm = (req, res) => {
-    res.render('auth/sign-in.ejs', {
-        title: 'Sign In'
-    })
+    res.render('auth/sign-in.ejs')
+}
+
+const signIn = async (req, res) => {
+    const userInDatabase = await User.findOne({ username: req.body.username })
+
+    if(!userInDatabase) {
+        return res.send('Login failed. Please try again.')
+    }
+
+    const validPassword = bcrypt.compareSync(req.body.password, userInDatabase.password)
+
+    if (!validPassword) {
+        return res.send('Login failed. Please try again.')
+    }
+
+    req.session.user = {
+        username: userInDatabase.username,
+        _id: userInDatabase._id
+    }
+
+    res.redirect('/')
+}
+
+const signOut = (req, res) => {
+    req.session.destroy()
+    res.redirect('/')
 }
 
 
@@ -45,4 +67,6 @@ module.exports = {
     showSignUpForm,
     signUp,
     showSignInForm,
+    signIn,
+    signOut,
 }
