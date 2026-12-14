@@ -3,9 +3,7 @@ const bcrypt = require('bcrypt')
 const User = require('../models/user')
 
 let home = (req, res) => {
-    res.render('home.ejs', {
-        user: req.session.user,
-    })
+    res.render('home.ejs')
 }
 
 const showSignUpForm = (req, res) => {
@@ -27,11 +25,11 @@ const signUp = async (req, res) => {
     const hashedPassword = bcrypt.hashSync(req.body.password, 10)
     req.body.password = hashedPassword
 
-    await User.create(req.body)
+    const createdUser = await User.create(req.body)
     
     req.session.user = {
-        username: userInDatabase.username,
-        _id: userInDatabase._id
+        username: createdUser.username,
+        _id: createdUser._id
     }
 
     req.session.save(() => {
@@ -74,13 +72,7 @@ const signOut = (req, res) => {
 
 
 const showDashboard = (req, res) => {
-    if (!req.session.user){
-        return res.redirect('/auth/signin')
-    }
-
-    res.render('dashboard.ejs', {
-        user: req.session.user
-    })
+    res.render('dashboard.ejs')
 }
 
 module.exports = {

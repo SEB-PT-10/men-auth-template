@@ -10,6 +10,8 @@ const morgan = require("morgan")
 const session = require('express-session')
 const { MongoStore } = require('connect-mongo')
 
+const isSignedIn = require('./middleware/is-signed-in')
+const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 
 
@@ -36,6 +38,7 @@ app.use(session({
     mongoUrl: process.env.MONGODB_URI
   })
 }))
+app.use(passUserToView)
 
 // ---------------- ROUTES ------------------- //
 app.get('/', authCtrl.home)
@@ -44,7 +47,7 @@ app.post('/auth/signup', authCtrl.signUp)
 app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
-app.get('/dashboard', authCtrl.showDashboard)
+app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
