@@ -8,6 +8,7 @@ const mongoose = require("mongoose")
 const methodOverride = require("method-override")
 const morgan = require("morgan")
 const session = require('express-session')
+const { MongoStore } = require('connect-mongo')
 
 const authCtrl = require('./controllers/auth')
 
@@ -30,7 +31,10 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     maxAge: 1000 * 60 * 60 * 24 * 7
-  }
+  },
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI
+  })
 }))
 
 // ---------------- ROUTES ------------------- //

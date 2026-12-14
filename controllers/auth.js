@@ -28,7 +28,15 @@ const signUp = async (req, res) => {
     req.body.password = hashedPassword
 
     await User.create(req.body)
-    res.send('Form submitted!')
+    
+    req.session.user = {
+        username: userInDatabase.username,
+        _id: userInDatabase._id
+    }
+
+    req.session.save(() => {
+        res.redirect('/')
+    })
 }
 
 const showSignInForm = (req, res) => {
@@ -53,12 +61,15 @@ const signIn = async (req, res) => {
         _id: userInDatabase._id
     }
 
-    res.redirect('/')
+    req.session.save(() => {
+        res.redirect('/')
+    })
 }
 
 const signOut = (req, res) => {
-    req.session.destroy()
-    res.redirect('/')
+    req.session.destroy(() => {
+        res.redirect('/')
+    })
 }
 
 
